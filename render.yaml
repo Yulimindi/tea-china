@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: tea-china
+    runtime: static
+    buildCommand: node check.cjs
+    staticPublishPath: ./public
