@@ -13,3 +13,6 @@ for (const [,file] of html.matchAll(/<script src="([^"]+)"/g)) {
 if (!elements.app?.innerHTML || !fs.existsSync('public/css/style.css')) throw Error('Missing home');
 console.log(vm.runInContext('[lessons.length,lex.length-1]',ctx));
 
+const manifest = JSON.parse(fs.readFileSync('public/manifest.webmanifest','utf8'));
+for (const icon of manifest.icons) fs.accessSync('public'+icon.src);
+for (const path of ['public/js/install.js','public/sw.js']) new vm.Script(fs.readFileSync(path,'utf8'));

@@ -1,9 +1,22 @@
 <!doctype html><html lang=ko><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>한 잔 중국어</title>
 
 <link rel="stylesheet" href="css/style.css">
+<meta name="theme-color" content="#174f40">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icons/tea-180.png">
+<link rel="icon" href="icons/tea-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script defer src="js/install.js"></script>
 </head>
 <body>
-<main><header><strong><i>●</i> 한 잔 중국어</strong><button onclick="review()">오답 복습 <span id=count></span></button></header><div id=app></div><footer id=foot></footer></main>
+<main><header><strong><i>●</i> 한 잔 중국어</strong><button onclick="review()">오답 복습 <span id=count></span></button><button id="install" hidden>앱 설치</button></header>
+<dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">홈 화면에 추가하기</h2>
+<p><b>아이폰 · 아이패드</b><br>Safari에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요. ‘웹 앱으로 열기’가 보이면 켜고 ‘추가’를 누르세요.</p>
+<p><b>안드로이드</b><br>Chrome 메뉴(⋮)에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택하세요.</p>
+<p>카카오톡에서 열었다면 먼저 Safari나 Chrome에서 열어 주세요.</p>
+<form method="dialog"><button class="go">닫기</button></form>
+</dialog><div id=app></div><footer id=foot></footer><div id="offline" role="status"></div></main>
 <script src="data/lessons.js"></script>
 <script src="js/state.js"></script>
 <script src="data/vocabulary.js"></script>
