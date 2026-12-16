@@ -1,5 +1,5 @@
 const prefix = 'tea-china-';
-const current = prefix + 'v1';
+const current = prefix + 'v16';
 const files = ['/index.html','/manifest.webmanifest','/css/style.css',
   '/data/lessons.js','/data/vocabulary.js','/js/state.js','/js/quiz.js',
   '/js/app.js','/js/install.js','/icons/tea-180.png','/icons/tea-192.png','/icons/tea-512.png'];

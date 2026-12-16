@@ -16,3 +16,10 @@ console.log(vm.runInContext('[lessons.length,lex.length-1]',ctx));
 const manifest = JSON.parse(fs.readFileSync('public/manifest.webmanifest','utf8'));
 for (const icon of manifest.icons) fs.accessSync('public'+icon.src);
 for (const path of ['public/js/install.js','public/sw.js']) new vm.Script(fs.readFileSync(path,'utf8'));
+
+const counts = vm.runInContext('lessons.map(row => row.length - 4)',ctx);
+const total = counts.reduce((sum,n) => sum+n,0);
+if (counts.length !== 120 || total !== 1400 || counts.some(n => n <= 0)) {
+  throw Error('Unexpected lesson or question count: ' + counts.length + '/' + total);
+}
+console.log('Verified 120 lessons and 1400 questions');

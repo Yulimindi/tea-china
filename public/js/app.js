@@ -2,7 +2,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('foot').
 function show(html){if(!html.includes("card quick")){activeRound++;question=null;answered=true;}$('app').innerHTML=html;scrollTo(0,0);save()}
 function home(){
 let n=lessons.findIndex((_,i)=>!s.done.includes(i)),d=s.done.length
-show(`<div class=hero><small>HSK 3급을 향한 첫걸음</small><h1>${n<0?'여덟 단원 모두 완료!':'오늘도 가볍게,<br>중국어 한 잔 어때요?'}</h1><button class=go onclick="start(${Math.max(0,n)})">${n<0?'처음부터 다시 풀기':d?'이어서 학습하기':'첫 레슨 시작하기'}　→</button><div class=cup>•ᴗ•</div><div class=star>✦</div></div><button class=quicklink onclick="vocabStart()"><b lang=zh>词</b><span>단어 퀴즈<small>HSK 1~3급 1,000개 · 무제한</small></span>바로 풀기 →</button>${['01　중국어 입문','02　나를 소개하기','03　일상생활','04　생활 회화','05　문장 확장','06　기초 문법 보강','07　학교와 직장 생활','08　취미와 여가 생활'].map((title,j)=>{
+show(`<div class=hero><small>HSK 3급을 향한 첫걸음</small><h1>${n<0?'열두 단원 모두 완료!':'오늘도 가볍게,<br>중국어 한 잔 어때요?'}</h1><button class=go onclick="start(${Math.max(0,n)})">${n<0?'처음부터 다시 풀기':d?'이어서 학습하기':'첫 레슨 시작하기'}　→</button><div class=cup>•ᴗ•</div><div class=star>✦</div></div><button class=quicklink onclick="vocabStart()"><b lang=zh>词</b><span>단어 퀴즈<small>HSK 1~3급 1,000개 · 무제한</small></span>바로 풀기 →</button>${['01　중국어 입문','02　나를 소개하기','03　일상생활','04　생활 회화','05　문장 확장','06　기초 문법 보강','07　학교와 직장 생활','08　취미와 여가 생활','09　날씨와 계절','10　신체와 건강','11　여행과 교통','12　감정과 인간관계'].map((title,j)=>{
 const count=lessons.slice(j*10,j*10+10).filter((_,k)=>s.done.includes(j*10+k)).length
 return `<section><div class=row><strong>${title}</strong><small>${count} / 10 완료</small></div><progress value=${count} max=10></progress></section><div class=grid>${lessons.map(([t,b],i)=>Math.floor(i/10)!==j?'':`<button class="tile ${i===n?'active':''}" onclick="start(${i})"><b lang=zh>${b}</b><span><small>LESSON ${String(i+1).padStart(2,'0')} · ${lessons[i].length-4}문제</small>${t}</span>${s.done.includes(i)?'✓':'›'}</button>`).join('')}</div>`}).join('')}`)
 }
@@ -22,4 +22,3 @@ document.querySelectorAll('#opts button').forEach(b=>b.disabled=true)
 $('reply').innerHTML=`<div class="note ${ok?'':'bad'}"><b>${ok?'정답이에요!':'오답 복습에 담았어요'}</b><div>정답　${a.replaceAll(' ','')}</div>${feedback(q,a)}<br><button class=go onclick="next()">다음 →</button></div>`;$('reply').scrollIntoView({block:'nearest'})}
 function next(){if(++pos<qs.length)return ask();if(idx>=0&&!s.done.includes(idx))s.done.push(idx);card(`<h1>한 잔 완료!</h1><p>${qs.length}문제 중 ${score}문제 정답</p>${s.wrong.length?'<button onclick="review()">오답 다시 풀기</button>':''}${idx>=0&&idx<lessons.length-1?'<button class=go onclick="start(idx+1)">다음 레슨 →</button>':'<button class=go onclick="home()">목록으로</button>'}`)}
 $('foot').textContent='무제한 학습 · 이 브라우저에 진도 자동 저장';home()
-
