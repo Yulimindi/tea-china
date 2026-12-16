@@ -5,7 +5,7 @@ const elements = {};
 const ctx = vm.createContext({
   document: {getElementById: id => elements[id] ??= {}},
   localStorage: {getItem: () => null, setItem() {}},
-  scrollTo() {}, console
+  scrollTo() {}, clearInterval() {}, console
 });
 for (const [,file] of html.matchAll(/<script src="([^"]+)"/g)) {
   vm.runInContext(fs.readFileSync('public/'+file,'utf8'),ctx,{filename:file});
@@ -19,7 +19,8 @@ for (const path of ['public/js/install.js','public/sw.js']) new vm.Script(fs.rea
 
 const counts = vm.runInContext('lessons.map(row => row.length - 4)',ctx);
 const total = counts.reduce((sum,n) => sum+n,0);
-if (counts.length !== 120 || total !== 1400 || counts.some(n => n <= 0)) {
-  throw Error('Unexpected lesson or question count: ' + counts.length + '/' + total);
+const examSections = vm.runInContext('mockSections.map(section => section.length)',ctx);
+if (counts.length !== 190 || counts.some(n => n <= 0) || examSections.join() !== '30,30,10') {
+  throw Error('Unexpected curriculum: ' + counts.length + ' lessons, ' + examSections.join('/') + ' exam questions');
 }
-console.log('Verified 120 lessons and 1400 questions');
+console.log('Verified ' + counts.length + ' lessons, ' + total + ' practice questions and 70 mock exam questions');

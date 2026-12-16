@@ -1,8 +1,8 @@
 const prefix = 'tea-china-';
-const current = prefix + 'v16';
+const current = prefix + 'v25';
 const files = ['/index.html','/manifest.webmanifest','/css/style.css',
   '/data/lessons.js','/data/vocabulary.js','/js/state.js','/js/quiz.js',
-  '/js/app.js','/js/install.js','/icons/tea-180.png','/icons/tea-192.png','/icons/tea-512.png'];
+  '/js/app.js','/js/mock.js','/js/install.js','/icons/tea-180.png','/icons/tea-192.png','/icons/tea-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(current).then(cache =>
     cache.addAll(files.map(path => new Request(path, {cache:'reload'})))));

@@ -1,7 +1,7 @@
 {
   "name": "tea-china",
   "private": true,
-  "version": "0.16.0",
+  "version": "0.25.0",
   "scripts": {
     "test": "node check.cjs",
     "start": "node server.cjs"
