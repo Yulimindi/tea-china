@@ -721,9 +721,6 @@ function startMock(timed) {
   }
   resumeMock()
 }
-function stopMockAudio() {
-  if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
-}
 function resumeMock() {
   s.selectedUnit = mockUnit
   updateMockTime()
@@ -774,7 +771,7 @@ function mockSectionCount(section) {
 function changeMockItem(index) {
   if (updateMockTime()) { resumeMock(); return }
   if (!Number.isInteger(index) || index < 0 || index >= mockSections[s.mockExam.section].length) return
-  stopMockAudio()
+  stopAudio()
   s.mockExam.position = index
   showMockItem()
 }
@@ -784,7 +781,7 @@ function submitMockSection() {
   const remaining = mockSections[exam.section].length - mockSectionCount(exam.section)
   const action = exam.section === 2 ? '시험을 제출할까요?' : '다음 영역으로 넘어갈까요?'
   if (!confirm((remaining ? '미응답 ' + remaining + '문제가 있어요. ' : '') + action)) return
-  stopMockAudio()
+  stopAudio()
   if (!updateMockTime()) advanceMockSection(Date.now())
   resumeMock()
 }
@@ -810,7 +807,7 @@ function showMockItem() {
     : `<label for="mockInput">${item.free ? '중국어 문장 한 개를 입력하세요.' : '빈칸에 들어갈 간체자 한 글자를 입력하세요.'}</label>
       <textarea id="mockInput" lang="zh-CN" rows="${item.free ? 3 : 1}" maxlength="${item.free ? 160 : 12}" spellcheck="false" oninput="recordMockAnswer(${number},this.value)">${examEscape(answer)}</textarea>`
   show(`<div class="card mock-card">
-    <div class="row"><button onclick="stopMockAudio();home()">‹ 목록</button><strong>${mockNames[section]}</strong>
+    <div class="row"><button onclick="stopAudio();home()">‹ 목록</button><strong>${mockNames[section]}</strong>
     <small id="mockClock">${exam.timed ? mockTimeText() : '시간 제한 없음'}</small></div>
     <progress aria-label="영역 진행" value="${index+1}" max="${items.length}"></progress>
     <small>${number} / 70 · <span id="mockAnswered">${mockSectionCount(section)}문제 응답</span></small>
@@ -827,7 +824,7 @@ function showMockItem() {
   </div>`)
   if (exam.timed) mockTimer = setInterval(() => {
     if (updateMockTime()) {
-      stopMockAudio()
+      stopAudio()
       resumeMock()
     } else {
       $('mockClock').textContent = mockTimeText()
@@ -849,7 +846,7 @@ function mockScore(section) {
 }
 function showMockResult(section = s.mockExam.resultsSection) {
   if (!s.mockExam.finished) return
-  stopMockAudio()
+  stopAudio()
   s.mockExam.resultsSection = section
   const responses = mockSections[section].map((item, index) => {
     const number = mockNumber(section,index)
@@ -865,7 +862,7 @@ function showMockResult(section = s.mockExam.resultsSection) {
       <p>${examEscape(item.tip)}</p></details>`
   }).join('')
   show(`<div class="card mock-card">
-    <div class="row"><button onclick="stopMockAudio();home()">‹ 목록</button><strong>모의고사 결과</strong></div>
+    <div class="row"><button onclick="stopAudio();home()">‹ 목록</button><strong>모의고사 결과</strong></div>
     <div class="mock-controls">${mockNames.map((name,index) => `<button aria-pressed="${section===index}" onclick="showMockResult(${index})">${name} ${mockScore(index)}</button>`).join('')}</div>
     <p>자동 채점 65문제 · 작문 5문제는 예시와 직접 비교하세요.</p>
     <div id="msg" role="status"></div>

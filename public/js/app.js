@@ -1,5 +1,5 @@
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('foot').textContent='이 환경에서는 창을 닫으면 진도가 사라져요.'}$('count').textContent=s.wrong.length}
-function show(html){clearInterval(mockTimer);if(!html.includes("card quick")){activeRound++;question=null;answered=true;}$('app').innerHTML=html;scrollTo(0,0);save()}
+function show(html){stopAudio();clearInterval(mockTimer);if(!html.includes("card quick")){activeRound++;question=null;answered=true;}$('app').innerHTML=html;scrollTo(0,0);save()}
 const unitTitles = ['01　중국어 입문','02　나를 소개하기','03　일상생활','04　생활 회화','05　문장 확장','06　기초 문법 보강','07　학교와 직장 생활','08　취미와 여가 생활','09　날씨와 계절','10　신체와 건강','11　여행과 교통','12　감정과 인간관계','13　조동사와 부사','14　보어 집중 학습','15　복합 문장과 특수 문형','16　듣기 집중 훈련','17　독해 집중 훈련','18　한자 및 쓰기 훈련','19　HSK 3급 유형별 실전','20　HSK 3급 모의고사']
 const lessonsPerUnit = 10
 function unitForLesson(lessonIndex){
@@ -49,36 +49,35 @@ function home(){
   </section>`)
 }
 function card(body){show(`<div class=card><div class=row><button onclick="home()">‹ 목록</button><small>${idx<0?'오답 복습':lessons[idx][0]}</small></div>${body}<div id=msg role=status></div></div>`)}
-function audio(t){return `<button onclick="say('${t}',.9)">▷ 듣기</button><button onclick="say('${t}',.6)">느리게</button>`}
-function say(text, rate) {
+let activeAudio
+function stopAudio() {
+  if (!activeAudio) return
+  activeAudio.pause()
+  activeAudio = null
+}
+function audio(text) {
+  const label = examEscape(text)
+  return `<button data-audio="${label}" onclick="say(this.dataset.audio,1)">▷ 듣기</button><button data-audio="${label}" onclick="say(this.dataset.audio,.7)">느리게</button>`
+}
+function say(text, rate = 1) {
   const message = $('msg')
-  const failed = '중국어 음성을 재생하지 못했어요. 기기 음성 설정이나 인터넷 연결을 확인해 주세요.'
-  try {
-    const synthesis = window.speechSynthesis
-    // A missing voice must never fall back to the device's default language.
-    const voice = synthesis?.getVoices().find(candidate =>
-      /^(?:zh-(?:cn|hans(?:-cn)?|cmn(?:-cn)?)|cmn(?:-hans)?(?:-cn)?)$/i
-        .test(candidate.lang.replaceAll('_', '-')))
-    if (!voice) {
-      message.textContent = '표준 중국어 음성을 찾을 수 없어요. 기기에서 중국어(중국 본토) 음성을 설정한 뒤 다시 눌러 주세요.'
-      return
-    }
-    const normalized = text.normalize('NFKC').replace(/[男女][:：]/g, ' ').trim()
-    if (!normalized) return
-
-    synthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(normalized)
-    utterance.lang = 'zh-CN'
-    utterance.voice = voice
-    utterance.rate = rate
-    utterance.onerror = event => {
-      if (!['interrupted', 'canceled'].includes(event.error)) message.textContent = failed
-    }
-    message.textContent = ''
-    synthesis.speak(utterance)
-  } catch {
-    message.textContent = failed
+  stopAudio()
+  const normalized = text.normalize('NFKC').replace(/[男女][:：]/g, ' ').trim()
+  const id = pronunciationClips.get(normalized)
+  if (!id) {
+    message.textContent = '이 표현의 발음 파일을 찾을 수 없어요.'
+    return
   }
+  const player = new Audio('/audio/' + id + '.mp3')
+  activeAudio = player
+  player.defaultPlaybackRate = rate
+  player.playbackRate = rate
+  message.textContent = ''
+  player.play().catch(() => {
+    if (activeAudio === player) {
+      message.textContent = '발음을 재생하지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.'
+    }
+  })
 }
 function start(i){s.selectedUnit=unitForLesson(i);idx=i;pos=score=0;let [t,b,p,a,...q]=lessons[i];qs=q;let [z,y]=a.split('|');card(`<div class=zh lang=zh>${z}</div><div class=pin>${y}</div>${audio(z)}<p>${p}</p><button class=go onclick="ask()">${qs.length}문제 풀기 →</button>`)}
 function review(){idx=-1;pos=score=0;qs=[...s.wrong];if(qs.length)ask();else card('<h2>복습할 문제가 없어요</h2><p>틀린 문제는 여기에 모여요.</p><button onclick="home()">학습하러 가기</button>')}

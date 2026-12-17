@@ -18,6 +18,6 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
   const status = document.querySelector('#offline');
   navigator.serviceWorker.register('/sw.js')
     .then(() => navigator.serviceWorker.ready)
-    .then(() => { status.textContent = '오프라인 학습 준비 완료 · 발음 재생은 기기에 따라 인터넷이 필요해요.'; })
+    .then(() => { status.textContent = '오프라인 학습 준비 완료 · 처음 듣는 발음에는 인터넷 연결이 필요해요.'; })
     .catch(() => { status.textContent = '오프라인 저장에 실패했어요. 연결을 확인하고 새로고침해 주세요.'; });
 }
