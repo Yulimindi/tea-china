@@ -50,8 +50,36 @@ function home(){
 }
 function card(body){show(`<div class=card><div class=row><button onclick="home()">‹ 목록</button><small>${idx<0?'오답 복습':lessons[idx][0]}</small></div>${body}<div id=msg role=status></div></div>`)}
 function audio(t){return `<button onclick="say('${t}',.9)">▷ 듣기</button><button onclick="say('${t}',.6)">느리게</button>`}
-function say(t,r){t=t.replace(/[男女]：/g,' ').trim();let m=$('msg');function fail(){m.textContent='중국어 음성을 재생할 수 없어요. 기기의 중국어 음성 설정을 확인해 주세요.'}
-try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=r;u.voice=speechSynthesis.getVoices().find(v=>/^zh[-_]CN/i.test(v.lang))||null;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)}catch{fail()}}
+function say(text, rate) {
+  const message = $('msg')
+  const failed = '중국어 음성을 재생하지 못했어요. 기기 음성 설정이나 인터넷 연결을 확인해 주세요.'
+  try {
+    const synthesis = window.speechSynthesis
+    // A missing voice must never fall back to the device's default language.
+    const voice = synthesis?.getVoices().find(candidate =>
+      /^(?:zh-(?:cn|hans(?:-cn)?|cmn(?:-cn)?)|cmn(?:-hans)?(?:-cn)?)$/i
+        .test(candidate.lang.replaceAll('_', '-')))
+    if (!voice) {
+      message.textContent = '표준 중국어 음성을 찾을 수 없어요. 기기에서 중국어(중국 본토) 음성을 설정한 뒤 다시 눌러 주세요.'
+      return
+    }
+    const normalized = text.normalize('NFKC').replace(/[男女][:：]/g, ' ').trim()
+    if (!normalized) return
+
+    synthesis.cancel()
+    const utterance = new SpeechSynthesisUtterance(normalized)
+    utterance.lang = 'zh-CN'
+    utterance.voice = voice
+    utterance.rate = rate
+    utterance.onerror = event => {
+      if (!['interrupted', 'canceled'].includes(event.error)) message.textContent = failed
+    }
+    message.textContent = ''
+    synthesis.speak(utterance)
+  } catch {
+    message.textContent = failed
+  }
+}
 function start(i){s.selectedUnit=unitForLesson(i);idx=i;pos=score=0;let [t,b,p,a,...q]=lessons[i];qs=q;let [z,y]=a.split('|');card(`<div class=zh lang=zh>${z}</div><div class=pin>${y}</div>${audio(z)}<p>${p}</p><button class=go onclick="ask()">${qs.length}문제 풀기 →</button>`)}
 function review(){idx=-1;pos=score=0;qs=[...s.wrong];if(qs.length)ask();else card('<h2>복습할 문제가 없어요</h2><p>틀린 문제는 여기에 모여요.</p><button onclick="home()">학습하러 가기</button>')}
 
