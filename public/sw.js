@@ -1,5 +1,5 @@
 const prefix = 'tea-china-';
-const current = prefix + 'v25-mobile-header-4';
+const current = prefix + 'v25-mid-white-1';
 const files = ['/index.html','/manifest.webmanifest','/css/style.css',
   '/fonts/PyeojinGothic-Regular.woff2','/fonts/PyeojinGothic-Bold.woff2',
   '/data/lessons.js','/data/vocabulary.js','/data/pronunciation.js','/js/state.js','/js/quiz.js',

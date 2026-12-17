@@ -6,8 +6,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#faf8f2",
-  "theme_color": "#174f40",
+  "background_color": "#FDFDFD",
+  "theme_color": "#FDFDFD",
   "icons": [
     {
       "src": "/icons/tea-192.png",
