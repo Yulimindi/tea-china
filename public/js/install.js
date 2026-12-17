@@ -2,6 +2,12 @@ const installButton = document.querySelector('#install');
 const standalone = matchMedia('(display-mode: standalone)');
 let installPrompt;
 installButton.hidden = standalone.matches || !!navigator.standalone;
+const isAndroid = /\bAndroid\b/i.test(navigator.userAgent);
+function updateAndroidAppLayout() {
+  document.documentElement.classList.toggle('android-app', isAndroid && standalone.matches);
+}
+updateAndroidAppLayout();
+if (isAndroid) standalone.addEventListener('change', updateAndroidAppLayout);
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
   installPrompt = event;

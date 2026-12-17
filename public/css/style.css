@@ -96,3 +96,11 @@ header > strong {
 header > button {
   flex-shrink: 0;
 }
+
+
+/* Some Android home-screen apps draw under the status bar with a zero inset. */
+@media (orientation: portrait) {
+  :root.android-app {
+    --app-inset-top: max(40px, env(safe-area-inset-top, 0px));
+  }
+}
