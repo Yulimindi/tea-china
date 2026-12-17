@@ -1,6 +1,7 @@
 const prefix = 'tea-china-';
-const current = prefix + 'v25-audio-1';
+const current = prefix + 'v25-app-safe-area-1';
 const files = ['/index.html','/manifest.webmanifest','/css/style.css',
+  '/fonts/PyeojinGothic-Regular.woff2','/fonts/PyeojinGothic-Bold.woff2',
   '/data/lessons.js','/data/vocabulary.js','/data/pronunciation.js','/js/state.js','/js/quiz.js',
   '/js/app.js','/js/mock.js','/js/install.js','/icons/tea-180.png','/icons/tea-192.png','/icons/tea-512.png'];
 self.addEventListener('install', e => {
